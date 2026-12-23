@@ -13,7 +13,7 @@ export default function ReelPrivacyPolicy() {
       <section className="space-y-6">
         <PolicySection title="1. Introduction">
           <PolicyParagraph>
-            This Privacy Policy explains how Zoltáni Hunor (the “Developer”), the developer of Reel (the “Application”), handles information when you use the Application. In short: your photos are never sent to the Developer or to RevenueCat, there is no account, and there are no ads. The only service the Application uses besides Apple’s is RevenueCat, which handles the one-time purchase. Contact: <PolicyLink href={`mailto:${CONFIG.email}`}>{CONFIG.email}</PolicyLink>.
+            This Privacy Policy explains how Zoltáni Hunor (the “Developer”), the developer of Reel (the “Application”), handles information when you use the Application. In short: your photos are never sent to the Developer or to RevenueCat, there is no account, and there are no ads. The only service the Application uses besides Apple’s is RevenueCat, which handles the one-time purchase. If you choose to swap ticket stubs with a friend, that goes directly from one device to the other. Contact: <PolicyLink href={`mailto:${CONFIG.email}`}>{CONFIG.email}</PolicyLink>.
           </PolicyParagraph>
         </PolicySection>
         <PolicySection title="2. Your Photos">
@@ -32,12 +32,31 @@ export default function ReelPrivacyPolicy() {
             The Application uses the iPhone’s motion sensors to move the light across a ticket and in some of the games. These readings are used in the moment and are not stored or sent anywhere. If you allow notifications, the Application uses them to tell you that a film is ready. They are created on your iPhone.
           </PolicyParagraph>
         </PolicySection>
-        <PolicySection title="4. Local Storage and Deletion">
+        <PolicySection title="4. Swapping Ticket Stubs">
           <PolicyParagraph>
-            Films, tickets, scan results, and preferences are stored on your iPhone only. Films and tickets are left out of device backups, although a backup may contain small preferences. Deleting the Application removes the data it stored on your iPhone.
+            You can tear the stub off a ticket, sign it with your finger, and swap it with a friend who is next to you. This is optional. The two devices connect directly over the local network or a direct wireless connection between them. Nothing about the swap goes through a server, and the Developer and RevenueCat receive nothing from it. iOS asks for your permission to use the local network, and, on devices that support it, to measure the distance to the other device.
+          </PolicyParagraph>
+          <PolicyParagraph>
+            While the Application is looking for a friend, devices nearby can see a random identifier, which is replaced each time it starts looking, and the year of the ticket. Once two devices are paired, they may measure how far apart they are to notice when they are held together. The distance is used in the moment and is not stored. Both screens show the same pattern, so that you can check you are paired with the right person.
+          </PolicyParagraph>
+          <PolicyParagraph>
+            Your stub is sent, encrypted, only after both of you have let go of your stubs or held the devices together. Your friend’s device then receives:
+          </PolicyParagraph>
+          <ul className="list-disc list-inside opacity-80 space-y-2 ml-4">
+            <li>your signature, as you drew it</li>
+            <li>the year, the number of photos, the totals for each week, the busiest day, and which days had photos</li>
+            <li>the words printed on your ticket, which can mention things such as dates, your busiest hour, or a colour, and a number that decides how the ticket looks</li>
+          </ul>
+          <PolicyParagraph>
+            Your photos, their locations, and your contact details are not sent. Your friend’s device keeps your stub, including your signature, and shows it on their ticket, also when they share that ticket. It cannot be called back from their device afterwards, so only swap with people you trust. In the same way, your device keeps the stub you receive. You can remove it from your ticket in the Share menu, which does not affect the stub on your friend’s device.
           </PolicyParagraph>
         </PolicySection>
-        <PolicySection title="5. Purchases and RevenueCat">
+        <PolicySection title="5. Local Storage and Deletion">
+          <PolicyParagraph>
+            Films, tickets, scan results, stubs you receive, and preferences are stored on your device. Films and tickets are left out of device backups. Stubs you receive and small preferences may be included in them. Deleting the Application removes the data it stored on your iPhone.
+          </PolicyParagraph>
+        </PolicySection>
+        <PolicySection title="6. Purchases and RevenueCat">
           <PolicyParagraph>
             Apple processes the payment for the one-time purchase. The Developer never receives your name, Apple Account, or payment details from it.
           </PolicyParagraph>
@@ -62,27 +81,27 @@ export default function ReelPrivacyPolicy() {
             <li><PolicyLink href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</PolicyLink></li>
           </ul>
         </PolicySection>
-        <PolicySection title="6. Legal Basis and Retention">
+        <PolicySection title="7. Legal Basis and Retention">
           <PolicyParagraph>
             Where the GDPR applies, purchase information is processed to provide what you bought, and the remaining technical information on the basis of a legitimate interest in keeping the purchase working, preventing misuse, and understanding sales. It is kept for as long as it is needed to recognise and restore your purchase or to meet legal obligations.
           </PolicyParagraph>
         </PolicySection>
-        <PolicySection title="7. Data Sharing and Sale">
+        <PolicySection title="8. Data Sharing and Sale">
           <PolicyParagraph>
-            The Developer does not sell or rent your information. It is shared only with RevenueCat, as described above, or where the law requires it.
+            The Developer does not sell or rent your information. The Developer shares it only with RevenueCat, as described above, or where the law requires it. A ticket stub goes to a friend only when you swap it yourself.
           </PolicyParagraph>
         </PolicySection>
-        <PolicySection title="8. Your Rights">
+        <PolicySection title="9. Your Rights">
           <PolicyParagraph>
             Depending on where you live, you may have the right to access, correct, delete, or receive a copy of your information, to object to or restrict its use, and to complain to your data protection authority. To use these rights, write to <PolicyLink href={`mailto:${CONFIG.email}`}>{CONFIG.email}</PolicyLink>. Because the Developer does not know who you are, you may be asked for details of your purchase so that the right record can be found.
           </PolicyParagraph>
         </PolicySection>
-        <PolicySection title="9. Children">
+        <PolicySection title="10. Children">
           <PolicyParagraph>
             The Application is not directed at children, and the Developer does not knowingly collect personal information from them.
           </PolicyParagraph>
         </PolicySection>
-        <PolicySection title="10. Changes to This Policy">
+        <PolicySection title="11. Changes to This Policy">
           <PolicyParagraph>
             If the Application’s privacy practices change, this page will be updated together with the date at the top.
           </PolicyParagraph>
