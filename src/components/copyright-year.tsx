@@ -1,13 +1,13 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
 export default function CopyrightYear() {
-  const [year, setYear] = useState<number | null>(null)
+  const year = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
-    setYear(new Date().getFullYear())
+    if (year.current) year.current.textContent = String(new Date().getFullYear())
   }, [])
 
-  return year
+  return <span ref={year} />
 }

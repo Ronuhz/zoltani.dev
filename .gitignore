@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# headless chrome profiles used by scripts/render-intro.ts
+/.render-chrome-*/

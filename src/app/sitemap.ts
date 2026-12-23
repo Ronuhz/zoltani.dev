@@ -1,71 +1,26 @@
 import type { MetadataRoute } from 'next'
+import { CONFIG } from '@/content'
+
+export const dynamic = 'force-static'
+
+const legalPaths = [
+  '/terms',
+  '/privacy-policies/animefilter',
+  '/privacy-policies/lumenis',
+  '/privacy-policies/oneiro',
+  '/privacy-policies/spooky',
+  '/privacy-policies/toyz',
+  '/privacy-policies/ubb-orar/en',
+  '/privacy-policies/ubb-orar/ro',
+  '/privacy-policies/vivid'
+]
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://ronuhz.me'
-  const currentDate = new Date()
-
-  const routes = [
+  return [
     {
-      url: `${baseUrl}`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly' as const,
-      priority: 1.0
+      url: CONFIG.url,
+      images: CONFIG.apps.flatMap(app => app.shot ? [CONFIG.url + app.shot] : [])
     },
-    {
-      url: `${baseUrl}/projects`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly' as const,
-      priority: 0.9
-    },
-    {
-      url: `${baseUrl}/affiliates`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly' as const,
-      priority: 0.7
-    },
-    {
-      url: `${baseUrl}/terms`,
-      lastModified: currentDate,
-      changeFrequency: 'yearly' as const,
-      priority: 0.3
-    },
-    {
-      url: `${baseUrl}/privacy-policies/lumenis`,
-      lastModified: currentDate,
-      changeFrequency: 'yearly' as const,
-      priority: 0.3
-    },
-    {
-      url: `${baseUrl}/privacy-policies/vivid`,
-      lastModified: currentDate,
-      changeFrequency: 'yearly' as const,
-      priority: 0.3
-    },
-    {
-      url: `${baseUrl}/privacy-policies/animefilter`,
-      lastModified: currentDate,
-      changeFrequency: 'yearly' as const,
-      priority: 0.3
-    },
-    {
-      url: `${baseUrl}/privacy-policies/oneiro`,
-      lastModified: currentDate,
-      changeFrequency: 'yearly' as const,
-      priority: 0.3
-    },
-    {
-      url: `${baseUrl}/privacy-policies/spooky`,
-      lastModified: currentDate,
-      changeFrequency: 'yearly' as const,
-      priority: 0.3
-    },
-    {
-      url: `${baseUrl}/privacy-policies/toyz`,
-      lastModified: currentDate,
-      changeFrequency: 'yearly' as const,
-      priority: 0.3
-    }
+    ...legalPaths.map(path => ({ url: CONFIG.url + path }))
   ]
-
-  return routes
 }

@@ -1,25 +1,21 @@
-import type { MetadataRoute } from 'next'
+import type { MetadataRoute } from "next";
+import { CONFIG } from "@/content";
+
+export const dynamic = "force-static"; // required by output: "export"
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Hunor Zoltáni — iOS Engineer & Indie Developer',
-    short_name: 'Hunor Zoltáni',
-    description: 'Independent iOS engineer & Apple Swift Student Challenge 2025 Winner.',
-    start_url: '/',
-    display: 'standalone',
-    background_color: '#ffffff',
-    theme_color: '#000000',
+    name: CONFIG.fullName,
+    short_name: "Hunor",
+    description: CONFIG.seo.description,
+    start_url: "/",
+    display: "browser",
+    background_color: "#ff86cf",
+    theme_color: "#ff86cf",
     icons: [
-      {
-        src: '/icon.svg',
-        sizes: 'any',
-        type: 'image/svg+xml'
-      },
-      {
-        src: '/apple-icon.svg',
-        sizes: '180x180',
-        type: 'image/svg+xml'
-      }
-    ]
-  }
+      { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+    ],
+  };
 }

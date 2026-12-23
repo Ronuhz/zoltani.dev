@@ -1,39 +1,20 @@
-import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
-import LegalFooter from "@/components/legal-footer";
-import RevealInit from "@/components/reveal-init";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"]
-})
-
-const mono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-})
+import type { Metadata } from 'next'
+import LegalFooter from '@/components/legal-footer'
+import styles from './legal.module.css'
 
 export const metadata: Metadata = {
-  title: "Hunor Zoltáni",
-};
+  title: 'Privacy Policy',
+  description: null,
+  alternates: { canonical: './' },
+  openGraph: null,
+  twitter: null
+}
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function LegalLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body
-        className={`${inter.variable} ${mono.variable} antialiased min-h-screen font-mono`}
-      >
-        <div className="max-w-3xl mx-auto flex flex-col min-h-screen px-4">
-          <RevealInit />
-          {children}
-          <LegalFooter />
-        </div>
-      </body>
-    </html>
-  );
+    <div className={styles.document}>
+      {children}
+      <LegalFooter />
+    </div>
+  )
 }
