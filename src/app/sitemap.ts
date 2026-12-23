@@ -8,6 +8,7 @@ const legalPaths = [
   '/privacy-policies/animefilter',
   '/privacy-policies/lumenis',
   '/privacy-policies/oneiro',
+  '/privacy-policies/reel',
   '/privacy-policies/spooky',
   '/privacy-policies/toyz',
   '/privacy-policies/ubb-orar/en',
