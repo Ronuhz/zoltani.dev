@@ -43,7 +43,7 @@ export default function SlamshutSupport() {
         </PolicySection>
         <PolicySection title="Privacy">
           <PolicyParagraph>
-            Slamshut does not collect any data. The details are in the <PolicyLink href="/privacy-policies/slamshut">privacy policy</PolicyLink>.
+            The apps you block and the times you block them stay on your iPhone. The details are in the <PolicyLink href="/privacy-policies/slamshut">privacy policy</PolicyLink>.
           </PolicyParagraph>
         </PolicySection>
       </section>
